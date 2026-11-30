@@ -43,3 +43,10 @@ capturador/dist/
 capturador/build/
 capturador/*.spec
 *.zip
+
+# Excels de clientes bajados del WhatsApp de la empresa (datos sensibles)
+RONALD/_whatsapp_excel/
+RONALD/_analisis/
+RONALD/_chats/
+RONALD/_drive_noviembre/
+RONALD/_whatsapp_img/
