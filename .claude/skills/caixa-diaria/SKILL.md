@@ -1,0 +1,43 @@
+---
+name: caixa-diaria
+description: "Llena la CAIXA (planilla en portugués por bloques de taxa: ENVIOU / ENVIAMOS / SALDO) de UN cliente de NC Vargas para UN día, leyendo el chat exportado de su grupo de WhatsApp. Usar al pedir «llena la CAIXA de <cliente> del <día>» o con clientes que trabajan con CAIXA (Helio, Karina, Daniel Chagas…)."
+argument-hint: "<CLIENTE> <dd.mm.aaaa>"
+---
+# caixa-diaria (brasilbanco · NC Vargas)
+Creado 30-11-2026. Ronald: «debes aprender con los mensajes del WhatsApp»; «necesitas entender los emojis y mensajes, no solo montos».
+La hoja tipo 1 (REALES / taxa / ENVIADOS) es de `llenador-planilla-cliente`, no de este ayudante.
+
+## Antes de nada
+1. Lee en `RONALD/COMO_SE_LLENA.md` las secciones «Tipo 2: CAIXA», «CAIXA aprendida con el chat» y «Emojis y palabras». No re-investigar lo que está en su «Registro de lo ya hecho».
+2. Fuente: `RONALD/_chats/<GRUPO> - NC VARGAS.txt` (exportado del celular, 16-08 a 30-11). Para días nuevos hay que volver a exportar (receta en el registro, fila «Exportar por cable»). Solo LEER WhatsApp; nunca escribir.
+3. Plantilla vacía: `RONALD/CAIXA EM BRANCO 2.xlsx`. Datos de clientes no van a git.
+
+## Pasos (por script; el chat de un día son ~100-350 líneas)
+1. `grep "^d/m/aaaa"` (sin ceros a la izquierda: `27/10/2026`) en el chat del cliente.
+2. **Bloques:** cada taxa DISTINTA del día = un bloque (A1, G1, M1…), en el orden en que aparece; si una taxa vuelve, sus pedidos se suman a su bloque. Lo de después de «encerrando» va a un bloque aparte. Si el día arranca sin «❌», la taxa es la última del día anterior.
+3. **Filas:** cada número solo del cliente (o su encargado) = ENVIAMOS en Bs, en el bloque de la taxa vigente a esa hora, en el orden del chat. Saltar los que el control marcó «Doble» o «No es nuestro», y los «Qr vencido» que se repiten con QR nuevo.
+4. **ENVIOU** = ENVIAMOS ÷ precio del cliente. Si el cliente escribió «a x p = b», usar ese p. Si no, el precio es menor que la taxa (Helio: 0,01-0,02 menos; SUPOSICIÓN): marcarlo como POR CONFIRMAR, no inventarlo.
+5. **«Do saldo» / «Sumo»**: no son Pix nuevos; anotarlos aparte como pago con saldo.
+6. **F62 SD ONTEM** = el «Saldo …» que el cliente escribió la noche anterior. Al final comparar F65 con el «Saldo» de esa noche.
+7. **Comparar** con la CAIXA real si existe (`_whatsapp_excel/<CLIENTE> dd.mm.aaaa.xlsx`): cuántos ENVIAMOS coinciden por bloque y diferencia de F65. Informar a Ronald en simple: cuántos de cuántos y qué faltó.
+
+## Prueba a ciegas HELIO 21.10 (30-11, script `RONALD/_analisis/caixa_a_ciegas.py`)
+Resultado: 65 de 66 ENVIAMOS acertados; el que faltó era «Preciso de 100» (pedido en palabras). Correcciones que salieron:
+- **Mismo precio = mismo bloque:** todos los ratos con taxa 2,34 van juntos en A1 (42 filas), aunque en medio hubo 2,345 y 2,335. Bloque = taxa distinta, no cada «❌».
+- **Pedidos después de «⚠️encerrando⚠️»** van a un bloque aparte al final (S1), aunque la taxa sea la misma.
+- **«Preciso de N» / «paga ese pra mim»** = pedido de N Bs: contarlo.
+- **Precio de Helio = fijo todo el día** (21-10: 2,33 con taxas 2,345 / 2,34 / 2,335): ENVIOU = ENVIAMOS ÷ ese precio (41 de 43 cuadran). La columna ENVIOU no va en el mismo orden que ENVIAMOS.
+- **SALDO de cada bloque** = ΣENVIOU × taxa − ΣENVIAMOS; F59 = suma de saldos; F65 = F59 + F62, y debe dar lo que el cliente escribe esa noche («662,56 devemos» = F65 exacto).
+- La taxa del arranque NO es siempre la última de ayer (20-10 cerró 2,33; la hoja del 21 arrancó en 2,34): si el día empieza sin «❌», marcarla POR CONFIRMAR.
+
+## Armador (30-11): `python RONALD/_analisis/llenar_caixa.py "<chat>.txt" dd/mm/aaaa --real "<CAIXA real>.xlsx"`
+Copia la plantilla vacía, pone taxas, ENVIAMOS por bloque, ENVIOU = ENVIAMOS ÷ precio del cliente y F62; deja AVISOS de lo que no sabe; con `--real` compara.
+- HELIO 21.10: 66/66 pedidos y las 4 taxas exactas. F65 sale 471,78 contra 662,56 real: los ENVIOU reales son los Pix de las fotos (2 de 43 no son ENVIAMOS ÷ 2,33) → para el total exacto hacen falta las fotos del día.
+- Taxa al arrancar sin «❌»: se usa precio del cliente + 0,01 (acertó el 21-10 y el 20-10; POR CONFIRMAR).
+- HELIO 20.10: 41/91, sin ninguno equivocado: el chat del celular NO tiene 17, 18, 19 ni la mañana del 20-10 (ni 3-6/10). Antes de llenar, mirar que el chat tenga el día entero.
+- DANIEL CHAGAS escribe los montos solo en fotos/PDF: con el texto no se puede; hace falta leer las fotos.
+
+## Huecos conocidos (decirlos, no taparlos)
+- Hay bloques con pedidos que no están en el chat de ese día (HELIO 27.10, bloque 2,24: 6 de 25) → vienen de otro día u otro grupo. Buscar en el día siguiente antes de declararlo faltante.
+- «Se eliminó este mensaje» / «Esperando este mensaje»: monto ilegible → hueco.
+- La regla exacta del precio del cliente frente a la taxa no está confirmada por la empresa.

@@ -75,3 +75,42 @@ No hay una celda que pase el saldo de un día al siguiente. Lo único visto: YAN
 | 30-11 | Aprender la CAIXA con los mensajes: cruzar «HELIO 27.10.2026» (única CAIXA del 22-30/10) con el grupo HELIO en WhatsApp Web (ayudante Haiku, solo lectura) | En la hoja: ENVIAMOS = ENVIOU × 2,24 aunque A1 = 2,25 (la diferencia es el saldo B49); J18 = 2900 redondo (el cliente pidió Bs); F62 SD ONTEM = 1265,79 SÍ lleno aquí. **El grupo HELIO en la web solo trae desde 30-11 17:40**; «obtener mensajes anteriores» no carga octubre → hace falta exportar el chat desde el celular | WhatsApp Web, grupo HELIO |
 | 30-11 | Sacar comprobantes de octubre del celular por cable (adb pull, solo copiar; Xiaomi 2201116TG = LNSWTCOZV8CABUSG; también hay un HUAWEI conectado) | Copiar archivos SÍ funciona (tocar la pantalla no). WhatsApp Images del Xiaomi: 4224 fotos de octubre, 82 del 27-10 → `RONALD/_whatsapp_img/2026-10-27/` (en .gitignore). Las fotos no dicen de qué grupo son: se cruzan por monto con la CAIXA | `adb -s LNSWTCOZV8CABUSG pull` |
 | 30-11 | Leer las 82 fotos del 27-10 (Haiku → `_whatsapp_img/2026-10-27/_leido.csv`) y cruzarlas con CAIXA HELIO 27.10 por monto | 23 Pix R$ (60.261, a NRK/Brito/nexus «BASS PAGO»), 53 QR Bolivia (40 pagados por BUSTAMANTE MONTAÑO ANA ELVIRA, Banco Económico; 4 repetidos), 2 USDT, 1 efectivo. **Con HELIO casi no cruza**: de 47 ENVIOU solo 6 montos redondos coinciden (pueden ser casualidad) y NINGÚN ENVIAMOS sale en un QR → los ENVIAMOS de la CAIXA son cálculos (ENVIOU × taxa), no pagos sueltos; los comprobantes de Helio no están entre las fotos bajadas. **Las fotos solas no alcanzan: hace falta el texto del chat** (exportar) | `_leido.csv` |
+| 30-11 | Exportar por cable el TEXTO de 8 chats (HELIO 16 973 líneas, KARINA 14 283, LIDIANE 3 969, YANAILDE 2 876, MARCOS MEZA 2 338, FERNANDA MARIA 1 253, DANIEL CHAGAS 1 206, JOSÉ ALBERTO 661), del 16-08 al 30-11 | Hecho: `RONALD/_chats/*.txt` (zips en `_chats/_zip`). Cómo: «Depuración USB (ajustes de seguridad)» activada; WhatsApp ⋮ → Más → Exportar chat → Sin archivos → Drive (cuenta constructoracp2) → Descargar en el teléfono → adb pull; luego se borró de Drive + papelera y de Download. La hoja de compartir NO guarda local (WPS pide cuenta). Script: `ui.py`/`exp.py` (uiautomator + input tap). |
+
+## CAIXA aprendida con el chat (30-11, cruce de HELIO 27.10 con el chat exportado) — COMPROBADO por script
+Cómo se escribe el día en el grupo del cliente:
+1. **Pedido:** el cliente (o su encargado, ej. «atendimento Brito» en el grupo de Helio) manda 2 fotos (comprobante Pix en R$ + QR boliviano) y escribe **solo el monto en bolivianos** («1001.28»). Ese número es el **ENVIAMOS** de la fila.
+2. **Pago:** PAGAMENTOS 🚀 responde con 2 fotos (el comprobante del QR pagado). Sin texto.
+3. **ENVIOU** (reales) = ENVIAMOS ÷ precio del cliente. El cliente a veces lo escribe: «50,00x2,23=111,5».
+4. **Bloques = cambios de taxa:** cada «❌2,24❌» de PAGAMENTOS abre un bloque nuevo (A1, G1, M1…); los pedidos que siguen van a ese bloque, en el orden del chat.
+5. **Cierre:** «⚠️estamos encerrando nossas operações por hoje⚠️» (~20:30). Esa noche el cliente escribe «Saldo 1.580,08» = **F65 SALDO DEVEDOR TOTAL** del día.
+6. **SD ONTEM (F62) = el «Saldo» de la noche anterior** (= F65 de la CAIXA anterior). Cadena comprobada en 14 hojas de Helio (ago-oct); ej. 10.09 = «6337,13-371,14=5.965,99».
+- Prueba 27-10: bloque 2,25 → 10/10 ENVIAMOS del chat, mismo orden; bloque 2,245 → 12/12. Bloque 2,24 → solo 6 de 25 en el chat del 27 (4 más aparecen el 28-10): ese bloque junta pedidos de otro día o de otro grupo (HUECO).
+- **Precio del cliente ≠ taxa publicada (SUPOSICIÓN):** Helio paga 0,01-0,02 menos (taxa 2,25 → 2,24; 2,245 → 2,23; 26-10: taxa 2,18 → «x2,16»). Por eso ENVIAMOS = ENVIOU × 2,24 con A1 = 2,25 y la diferencia queda como SALDO (B49/B50). Falta confirmar la regla con la empresa.
+
+## Emojis y palabras del chat (8 chats, 16-08 a 30-11, 48 mil mensajes; conteo por script)
+| Qué se ve | Quién | Qué significa para la planilla |
+|---|---|---|
+| «Bom dia amigos e clientes! 🫱🏻‍🫲🏼🚀» | PAGAMENTOS | Abre el día (sin dato) |
+| «❌2,24❌» (1 025 veces) | PAGAMENTOS | **Taxa nueva** desde esa hora → bloque nuevo / B4..B11 |
+| número solo («1001.28», «20.000») | cliente | Monto en **Bs** a pagar (ENVIAMOS / columna P) |
+| «50,00x2,23=111,5» (420) | cliente | Reales × su precio = Bs |
+| 2 fotos de PAGAMENTOS tras un pedido | PAGAMENTOS | Pago hecho (QR pagado) |
+| «Qr vencido» | PAGAMENTOS | No se pagó: el cliente manda QR nuevo (no es fila nueva) |
+| «Doble» (Romer/Nicol Conferencia) | control | Comprobante **repetido**: no se suma |
+| «No es nuestro» | control | El Pix no llegó a cuentas de la empresa: **no se suma** |
+| «Caiu» | control/cliente | El Pix llegó (ya se puede pagar) |
+| «Sumo» + número «En bs» | PAGAMENTOS | Suma de varios comprobantes → un total en Bs |
+| «Do saldo» / «Saldo» tras un monto | cliente | Pagar con el saldo a favor, no con un Pix nuevo |
+| «Saldo 1.580,08» de noche | cliente | Saldo del día (F65); mañana es SD ONTEM |
+| ✅ de noche, tras el Excel | cliente | Aceptó la planilla del día |
+| «⚠️ nao garantimos cotação⚠️» | PAGAMENTOS | Aviso: la taxa puede cambiar |
+| «⚠️estamos encerrando…⚠️» | PAGAMENTOS | Cierre del día |
+| 🚨 / 🟢 «Sistema Restabelecido» | empresa | Banco caído / vuelve (sin dato) |
+| «Se eliminó este mensaje» (480), «Esperando este mensaje» (795) | — | No se puede leer: **hueco** si era un monto |
+| 👁️, 🙏, 😂 | cliente | Apuro o charla (sin dato) |
+
+| 30-11 | Cruzar chat HELIO (texto exportado) con CAIXA HELIO 27.10 y 21.10; catalogar emojis de los 8 chats (script) | Secciones «CAIXA aprendida con el chat» y «Emojis y palabras» de arriba; ayudante `.claude/skills/caixa-diaria/SKILL.md` | `grep "^27/10/2026" _chats/"HELIO - NC VARGAS.txt"` |
+
+| 30-11 | Prueba a ciegas CAIXA HELIO 21.10 con caixa-diaria | 65/66 ENVIAMOS; reglas nuevas en la skill (mismo precio = mismo bloque, bloque aparte tras cierre, «Preciso de N», precio fijo 2,33, F65 = saldo de la noche) | `python RONALD/_analisis/caixa_a_ciegas.py "HELIO - NC VARGAS.txt" 21/10/2026 20/10/2026` |
+| 30-11 | Armador de CAIXA en Excel desde el chat | HELIO 21.10: 66/66 pedidos y taxas; total difiere (ENVIOU real = Pix de fotos). HELIO 20.10: chat sin la mañana (faltan 17-19/10). Daniel: montos solo en fotos | `python RONALD/_analisis/llenar_caixa.py "HELIO - NC VARGAS.txt" 21/10/2026 --real "HELIO 21.10.2026.xlsx"` |
