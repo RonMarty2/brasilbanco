@@ -41,3 +41,5 @@ Copia la plantilla vacía, pone taxas, ENVIAMOS por bloque, ENVIOU = ENVIAMOS ÷
 - Hay bloques con pedidos que no están en el chat de ese día (HELIO 27.10, bloque 2,24: 6 de 25) → vienen de otro día u otro grupo. Buscar en el día siguiente antes de declararlo faltante.
 - «Se eliminó este mensaje» / «Esperando este mensaje»: monto ilegible → hueco.
 - La regla exacta del precio del cliente frente a la taxa no está confirmada por la empresa.
+
+- **Fotos del celular FUERA de SynologyDrive (30-11, Ronald: «mi pc está super lenta»):** 751 fotos (99 MB) + OCR en la carpeta sincronizada pusieron a Synology Drive en ~3 núcleos. Se bajan y se leen en `C:\Users\lmigurasil_fotos_local\<fecha>`; al repo solo va el CSV leído. El OCR local (`_analisis/ocr_fotos.py`) va en UNA sola parte y solo sin Dota.
