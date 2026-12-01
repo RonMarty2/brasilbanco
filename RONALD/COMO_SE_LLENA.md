@@ -114,3 +114,8 @@ Cómo se escribe el día en el grupo del cliente:
 
 | 30-11 | Prueba a ciegas CAIXA HELIO 21.10 con caixa-diaria | 65/66 ENVIAMOS; reglas nuevas en la skill (mismo precio = mismo bloque, bloque aparte tras cierre, «Preciso de N», precio fijo 2,33, F65 = saldo de la noche) | `python RONALD/_analisis/caixa_a_ciegas.py "HELIO - NC VARGAS.txt" 21/10/2026 20/10/2026` |
 | 30-11 | Armador de CAIXA en Excel desde el chat | HELIO 21.10: 66/66 pedidos y taxas; total difiere (ENVIOU real = Pix de fotos). HELIO 20.10: chat sin la mañana (faltan 17-19/10). Daniel: montos solo en fotos | `python RONALD/_analisis/llenar_caixa.py "HELIO - NC VARGAS.txt" 21/10/2026 --real "HELIO 21.10.2026.xlsx"` |
+
+- 30-11 22:55 · Chat HELIO con multimedia ya en C:\Users\lmigurasil_fotos_local\zip_helio (nombres de foto = los del celular, se cruzan con pix_21-10.csv; el 21/10 también manda adjuntos «atendimento Brito»). Sigue: ENVIOU por bloque = suma de Pix de Helio del bloque → ver si F65 = 662,56. Relevo: _AGENTES_CENTRAL
+elevos
+etomar_caixa_helio_3011.md
+- 30-11 22:55 · Chat HELIO con multimedia ya en C:/Users/lmigu/brasil_fotos_local/zip_helio (nombres de foto = los del celular, se cruzan con pix_21-10.csv; el 21/10 también manda adjuntos «atendimento Brito»). Sigue: ENVIOU por bloque = suma de Pix de Helio del bloque → ver si F65 = 662,56. Relevo: _AGENTES_CENTRAL/relevos/retomar_caixa_helio_3011.md
