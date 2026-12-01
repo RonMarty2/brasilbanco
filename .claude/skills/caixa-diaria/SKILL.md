@@ -26,7 +26,7 @@ Resultado: 65 de 66 ENVIAMOS acertados; el que faltó era «Preciso de 100» (pe
 - **Mismo precio = mismo bloque:** todos los ratos con taxa 2,34 van juntos en A1 (42 filas), aunque en medio hubo 2,345 y 2,335. Bloque = taxa distinta, no cada «❌».
 - **Pedidos después de «⚠️encerrando⚠️»** van a un bloque aparte al final (S1), aunque la taxa sea la misma.
 - **«Preciso de N» / «paga ese pra mim»** = pedido de N Bs: contarlo.
-- **Precio de Helio = fijo todo el día** (21-10: 2,33 con taxas 2,345 / 2,34 / 2,335): ENVIOU = ENVIAMOS ÷ ese precio (41 de 43 cuadran). La columna ENVIOU no va en el mismo orden que ENVIAMOS.
+- **Precio de Helio POR BLOQUE = taxa sin el medio centavo − 0,01** (30-11, HELIO 21.10: 2,345 y 2,34 → 2,33; 2,335 → **2,32**, los 15 del bloque cuadran; 27-10: 2,25→2,24, 2,245→2,23). ENVIOU = ENVIAMOS ÷ precio del bloque. Antes se suponía 2,33 fijo todo el día y era falso (F65 471,78 → 606,44 con la regla; real 662,56). La columna ENVIOU no va en el mismo orden que ENVIAMOS, y trae además Pix sueltos sin pedido (21.10: 150, 15, 65, 350 R$) que solo están en las fotos.
 - **SALDO de cada bloque** = ΣENVIOU × taxa − ΣENVIAMOS; F59 = suma de saldos; F65 = F59 + F62, y debe dar lo que el cliente escribe esa noche («662,56 devemos» = F65 exacto).
 - La taxa del arranque NO es siempre la última de ayer (20-10 cerró 2,33; la hoja del 21 arrancó en 2,34): si el día empieza sin «❌», marcarla POR CONFIRMAR.
 
