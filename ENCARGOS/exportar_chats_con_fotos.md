@@ -1,0 +1,10 @@
+# Encargo (copiloto, 01-12 ~12:05): exportar chats de WhatsApp CON archivos — Ronald eligió A
+Ronald conectó el celular de la empresa (Xiaomi LNSWTCOZV8CABUSG; adb: capturador\herramientas\scrcpy\adb.exe). SOLO LEER Y COPIAR: nunca escribir ni enviar en WhatsApp.
+Método ya probado (RONALD\COMO_SE_LLENA.md, fila 30-11 «Exportar por cable el TEXTO de 8 chats»; scripts ui.py / exp.py): WhatsApp ⋮ → Más → Exportar chat → **Incluir archivos** → Drive (cuenta constructoracp2) → descargar en el teléfono → adb pull → borrar de Drive + papelera y de Download.
+1. Solo 6 chats: KARINA, LIDIANE, YANAILDE, MARCOS MEZA, FERNANDA MARIA, JOSÉ ALBERTO (HELIO y DANIEL CHAGAS YA tienen fotos: _zip_heliohelio.zip y _chats_zip; NO repetir). Antes de exportar, si WhatsApp dice que hay fotos no descargadas, avisarlo en el resultado (salen «omitidas»).
+2. Los .zip van FUERA de SynologyDrive: C:\Users\lmigu\brasil_fotos_local\chats_con_fotos\ (regla 30-11: PC lenta). Al repo/carpeta solo un índice: RONALD\_chats\CON_FOTOS.md (chat · fecha · tamaño · nº de fotos/PDF · omitidas).
+3. Si Dota 2 (dota2.exe) se abre, parar y seguir al cerrarlo.
+4. Al terminar: una fila en el Registro de COMO_SE_LLENA.md y ENCARGOS\RESULTADO_exportar.md (5 líneas). No le preguntes a Ronald cómo seguir; si el celular pide algo en pantalla que solo él puede tocar, escríbelo en el resultado en 1 línea.
+5. Leer/OCR de fotos: SOLO 23-30 nov 2026 (criterio de Ronald, CLAUDE.md). Exportar sí trae todo; no se lee lo demás.
+6. GUARDAR solo .txt + archivos del 23-30 nov; borrar el resto tras extraer; anotar cuántos había y cuántos quedaron (Ronald: fotos para auditoría quizá después, no ahora).
+7. MÁS RÁPIDO para días nuevos (copiloto 13:05, Ronald «está tardando mucho»): no exportar chats con archivos; copiar por cable solo las fotos del día (WhatsApp Images, IMG-AAAAMMDD-*) y ubicar su grupo cruzando la hora del archivo con las líneas «<Multimedia omitido>» del chat de texto (autor y hora). Probarlo con 1 día de la muestra antes de usarlo.

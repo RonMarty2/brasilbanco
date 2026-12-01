@@ -1,0 +1,5 @@
+1. **Ya bajados, verificados (`testzip` + tamaño exacto) y extraídos (`.txt` + 23–30/11/2026):** `JOSE_ALBERTO` (`3/41`, 1 omitido el `27/11 20:48`), `MARCOS_MEZA` (`0/890`, termina `10/09/2026`) y `FERNANDA_MARIA` (`60/303`, 15 omitidos); ninguno se borró aún.
+2. **Pausado por desconexión de cable (13:40):** revisión por `adb` detenida sin errores ni borrados para que Ronald desconecte el celular; Drive sigue subiendo solo por Wi-Fi (`YANAILDE` ya subido y en descarga; `KARINA` en subida; `LIDIANE` reexportada en cola).
+3. Al reconectar el cable USB, retomar **solo** `YANAILDE`, `LIDIANE` y `KARINA` desde `RONALD\_chats\CON_FOTOS.md` (los 3 ya bajados no se tocan) y borrar los `.zip` recién al comprobar los 6 íntegros.
+4. Opciones locales en hoja de compartir probadas y descartadas (`WPS` pide login, `Quick Share`/`Xiaomi Share` sin receptor en PC, `Bluetooth` sin emparejar/lento); única vía: Drive (`constructoracp2@gmail.com`).
+5. Registrado en `RONALD\COMO_SE_LLENA.md` y relevo en `_AGENTES_CENTRAL\relevos\8ef04de4.md`.

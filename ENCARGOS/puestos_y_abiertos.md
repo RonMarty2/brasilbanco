@@ -1,0 +1,6 @@
+# Encargo (copiloto, 01-12 ~11:55): ¿quién hace qué? y ¿cómo un «abierto» pasa a un cliente? — agy Gemini
+Ronald: «sigue aprendiendo, anota registra verifica hasta tener la idea clara de punta a punta». Es la condición 1 de «todo claro» (SAAS\PLAN.md, «Meta ampliada»). Ronald es NUEVO: lee CLAUDE.md de esta carpeta.
+NO repitas lo del Registro de RONALD\COMO_SE_LLENA.md. No toques llenar_cliente.py, llenar_caixa.py, SAAS\ ni etiqueta_desde_grupos.py (otras ventanas).
+1. PUESTOS: con un script nuevo RONALD\_analisis\puestos.py sobre los chats RONALD\_chats\*.txt (autor y hora de cada mensaje), arma la tabla: cada autor que no es el cliente (PAGAMENTOS 🚀, «atendimento …», José/Gamora, otros) -> qué escribe (precio, pagos, cierre, saldo, «Doble», «Caiu»…), a qué horas, en cuántos grupos, ejemplos cortos. Medido por script, con cifras.
+2. ABIERTOS: con RONALD\_drive_noviembre (abiertos noviembre.xlsx, abierto banco de brasil noviembre.xlsx, Bass dd-11), mide cuántos Pix de «abiertos» aparecen después con etiqueta de cliente en un Bass o en el extracto (mismo monto y pagador), cuántos días tardan y qué etiquetas reciben.
+Salida: RONALD\PUESTOS_Y_ABIERTOS.md (simple, con cifras «x de y», COMPROBADO / SUPOSICIÓN, y «PREGUNTAR A LA EMPRESA» solo lo que los datos no dicen) + una fila en el Registro de COMO_SE_LLENA.md. Datos de clientes: no a git.
