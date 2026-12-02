@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conferencia de Pix y Extractos | NC Vargas</title>
+  <meta name="theme-color" content="#0F172A">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ECFDF5',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen pb-14">
+
+  <!-- Barra superior -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-lg">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-emerald-500/30 shadow-md">
+          C
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+            Conferencia · Pix, Banco do Brasil y Abiertos
+          </h1>
+          <p class="text-[11px] text-slate-400">
+            Solo lectura y propuesta: revisa y confirma antes de pasar a tus hojas
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <span id="badge-resumen-carga" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+          Cargando datos…
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 text-emerald-300 border border-emerald-800/60">
+          Sin envíos automáticos
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Buscador rápido permanente: ¿Ya llegó este Pix? ¿Ya se cobró? -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">
+            Consulta rápida: ¿ya llegó este pago? ¿ya se cobró?
+          </h2>
+          <p class="text-xs text-slate-400">
+            Busca al instante en los Pix del día, Banco do Brasil y pagos abiertos por monto, hora o nombre de quien pagó.
+          </p>
+        </div>
+        <button type="button" id="btn-limpiar-busqueda" class="text-xs text-slate-400 hover:text-slate-200 underline">
+          Limpiar consulta
+        </button>
+      </div>
+
+      <form id="form-buscar-pix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <div>
+          <label for="buscar-monto" class="block text-[11px] font-medium text-slate-300 mb-1">Monto en reales (R$)</label>
+          <input type="text" id="buscar-monto" placeholder="Ej: 1500 o 532,50" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+        </div>
+        <div>
+          <label for="buscar-hora" class="block text-[11px] font-medium text-slate-300 mb-1">Hora aproximada (Brasil)</label>
+          <input type="text" id="buscar-hora" placeholder="Ej: 14:35" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+        </div>
+        <div>
+          <label for="buscar-pagador" class="block text-[11px] font-medium text-slate-300 mb-1">Nombre de quien pagó</label>
+          <input type="text" id="buscar-pagador" placeholder="Ej: Maria Silva" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+        </div>
+        <div>
+          <label for="buscar-fecha" class="block text-[11px] font-medium text-slate-300 mb-1">Día (opcional)</label>
+          <select id="buscar-fecha" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+            <option value="">Todos los días cargados</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" id="btn-buscar-pix" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm transition shadow-md shadow-emerald-600/20">
+            Buscar pago
+          </button>
+        </div>
+      </form>
+
+      <!-- Resultado del buscador -->
+      <div id="resultado-busqueda" class="hidden space-y-3 pt-2 border-t border-slate-800">
+        <div id="busqueda-semaforo" class="rounded-xl p-3.5 border text-sm font-medium"></div>
+        <div id="busqueda-tabla-wrap" class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                <th class="py-2 pr-3">Origen / Cuenta</th>
+                <th class="py-2 pr-3">Fecha y hora</th>
+                <th class="py-2 pr-3">Quien pagó / detalle</th>
+                <th class="py-2 pr-3 text-right">Monto (R$)</th>
+                <th class="py-2 pr-3">Estado</th>
+                <th class="py-2 pr-3">Cliente anotado / propuesto</th>
+                <th class="py-2">Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="busqueda-tbody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegación por pestañas -->
+    <nav class="flex flex-wrap gap-2 border-b border-slate-800 pb-2">
+      <button type="button" class="pix-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition" data-target="panel-dia">
+        1. Pix del día (Bass)
+      </button>
+      <button type="button" class="pix-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition" data-target="panel-abiertos">
+        2. Abiertos (pendientes)
+      </button>
+      <button type="button" class="pix-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition" data-target="panel-bb">
+        3. Banco do Brasil
+      </button>
+      <button type="button" class="pix-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition" data-target="panel-csv">
+        4. Otro banco (archivo CSV)
+      </button>
+      <button type="button" class="pix-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition" data-target="panel-conferencia">
+        5. Lista Conferencia (x / 2)
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: PIX DEL DÍA (BASS)                                       -->
+    <!-- =================================================================== -->
+    <section id="panel-dia" class="pix-panel space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label for="dia-select" class="block text-[11px] font-medium text-slate-400 mb-1">Día del archivo Bass</label>
+              <select id="dia-select" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="">Cargando días…</option>
+              </select>
+            </div>
+            <button type="button" id="btn-cargar-dia" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm transition">
+              Ver Pix del día
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="input-subir-bass" class="cursor-pointer px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+              Subir Excel Bass (.xlsx)
+            </label>
+            <input type="file" id="input-subir-bass" accept=".xlsx" class="hidden">
+            <button type="button" id="btn-copiar-dia" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-semibold transition">
+              Copiar lista revisada
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumen numérico del día -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Total de Pix</p>
+            <p id="kpi-dia-total" class="text-lg font-extrabold text-white mt-0.5">0</p>
+            <p id="kpi-dia-reales" class="text-[11px] text-emerald-400 font-mono">R$ 0,00</p>
+          </div>
+          <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Seguridad alta</p>
+            <p id="kpi-dia-alta" class="text-lg font-extrabold text-emerald-400 mt-0.5">0</p>
+            <p class="text-[10px] text-slate-400">Listos para confirmar</p>
+          </div>
+          <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Seguridad media</p>
+            <p id="kpi-dia-media" class="text-lg font-extrabold text-amber-300 mt-0.5">0</p>
+            <p class="text-[10px] text-slate-400">Conviene dar un vistazo</p>
+          </div>
+          <div class="bg-slate-950 border border-rose-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Dudas / sin datos</p>
+            <p id="kpi-dia-dudas" class="text-lg font-extrabold text-rose-400 mt-0.5">0</p>
+            <p class="text-[10px] text-slate-400">Revisar a mano</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Sin anotar (abiertos)</p>
+            <p id="kpi-dia-abiertos" class="text-lg font-extrabold text-sky-400 mt-0.5">0</p>
+            <p class="text-[10px] text-slate-400">Pasan a mañana si siguen así</p>
+          </div>
+        </div>
+
+        <!-- Filtros de la tabla del día -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input type="search" id="filtro-dia-texto" placeholder="Filtrar por pagador, cliente, monto…" class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <select id="filtro-dia-cuenta" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+            <option value="">Todas las cuentas</option>
+          </select>
+          <select id="filtro-dia-estado" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+            <option value="todos">Ver todos</option>
+            <option value="dudas">Solo dudas para revisar</option>
+            <option value="sin_etiqueta">Solo sin anotar todavía</option>
+            <option value="alta">Solo seguridad alta</option>
+          </select>
+        </div>
+
+        <!-- Tabla de Pix del día -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                <th class="py-2 pr-3">Cuenta / Hora</th>
+                <th class="py-2 pr-3">Quien pagó</th>
+                <th class="py-2 pr-3 text-right">Monto (R$)</th>
+                <th class="py-2 pr-3">Cliente propuesto</th>
+                <th class="py-2 pr-3">Seguridad y motivo</th>
+                <th class="py-2 pr-3">Anotado en hoja</th>
+                <th class="py-2">Tu revisión</th>
+              </tr>
+            </thead>
+            <tbody id="dia-tbody" class="divide-y divide-slate-800/70">
+              <tr><td colspan="7" class="py-6 text-center text-slate-400">Elige un día para ver los Pix y las propuestas de cliente.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: ABIERTOS (PENDIENTES)                                    -->
+    <!-- =================================================================== -->
+    <section id="panel-abiertos" class="pix-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">Pagos abiertos (sin cliente todavía)</h2>
+            <p class="text-xs text-slate-400">
+              Muestra qué pagos siguen pendientes, cuáles ya aparecieron anotados otro día y de qué cliente podrían ser según el historial y los grupos.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="abiertos-dia-select" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+              <option value="">Solo lista mensual de abiertos</option>
+            </select>
+            <button type="button" id="btn-cargar-abiertos" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs transition">
+              Actualizar abiertos
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Pix abiertos pendientes</p>
+            <p id="kpi-ab-pendientes" class="text-lg font-extrabold text-amber-300 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Con posible cliente</p>
+            <p id="kpi-ab-sugeridos" class="text-lg font-extrabold text-emerald-400 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-950 border border-sky-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Ya anotados otro día</p>
+            <p id="kpi-ab-cobrados" class="text-lg font-extrabold text-sky-400 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Banco do Brasil abiertos</p>
+            <p id="kpi-ab-bb" class="text-lg font-extrabold text-white mt-0.5">0</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="search" id="filtro-ab-texto" placeholder="Buscar pagador, cliente sugerido, monto…" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+          <select id="filtro-ab-vista" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+            <option value="pix_sugeridos">Pix abiertos con posible cliente</option>
+            <option value="pix_pendientes">Todos los Pix pendientes</option>
+            <option value="pix_todos">Todos los Pix del archivo abiertos</option>
+            <option value="bb">Abiertos de Banco do Brasil</option>
+            <option value="del_dia">Sin anotar del día elegido</option>
+          </select>
+          <p id="abiertos-conteo-visible" class="text-xs text-slate-400 flex items-center justify-end pr-1">0 registros mostrados</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                <th class="py-2 pr-3">Cuenta</th>
+                <th class="py-2 pr-3">Fecha</th>
+                <th class="py-2 pr-3">Quien pagó / detalle</th>
+                <th class="py-2 pr-3 text-right">Monto (R$)</th>
+                <th class="py-2 pr-3">Situación</th>
+                <th class="py-2 pr-3">Posible cliente</th>
+                <th class="py-2">Por qué se sugiere</th>
+              </tr>
+            </thead>
+            <tbody id="abiertos-tbody" class="divide-y divide-slate-800/70">
+              <tr><td colspan="7" class="py-6 text-center text-slate-400">Pulsa «Actualizar abiertos» para cargar la lista.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: EXTRACTO BANCO DO BRASIL                                 -->
+    <!-- =================================================================== -->
+    <section id="panel-bb" class="pix-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">Extracto Banco do Brasil</h2>
+            <p class="text-xs text-slate-400">
+              El programa nunca entra al banco ni pide claves. Abre tu sesión, copia las filas del extracto y pégalas aquí, usa el botón del navegador o revisa el extracto cargado del mes.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-cargar-bb-extension" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-semibold text-sky-300 transition">
+              Ver último envío del navegador
+            </button>
+            <button type="button" id="btn-cargar-bb-mes" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+              Ver extracto del mes
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="bb-texto-pegar" class="block text-xs font-medium text-slate-300">
+            Pega aquí las filas copiadas del Banco do Brasil
+          </label>
+          <textarea id="bb-texto-pegar" rows="5" placeholder="Ejemplo:&#10;28/11/2026	Dep Dinheiro ATM	1234567890	5.000,00 (+)&#10;28/11/2026	Pix - Recebido MARIA SILVA	987654321	350,00 (+)" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-3 text-xs font-mono text-slate-100 focus:outline-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="bb-info-resumen" class="text-xs text-slate-400">Los depósitos en efectivo en cajero sin nombre se marcan para revisar con la foto del recibo.</span>
+            <button type="button" id="btn-procesar-bb-pegar" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs transition">
+              Leer depósitos y proponer clientes
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <input type="search" id="filtro-bb-texto" placeholder="Filtrar depósitos por fecha, detalle, documento, monto o cliente…" class="w-full sm:w-96 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <span id="bb-conteo-visible" class="text-xs text-slate-400">0 depósitos mostrados</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                <th class="py-2 pr-3">Fecha</th>
+                <th class="py-2 pr-3">Detalle del banco</th>
+                <th class="py-2 pr-3">Documento</th>
+                <th class="py-2 pr-3 text-right">Monto (R$)</th>
+                <th class="py-2 pr-3">Cliente propuesto</th>
+                <th class="py-2 pr-3">Anotado</th>
+                <th class="py-2">Nota</th>
+              </tr>
+            </thead>
+            <tbody id="bb-tbody" class="divide-y divide-slate-800/70">
+              <tr><td colspan="7" class="py-6 text-center text-slate-400">Pega filas del extracto o pulsa «Ver extracto del mes».</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: OTRO BANCO (LECTOR GENÉRICO DE CSV)                      -->
+    <!-- =================================================================== -->
+    <section id="panel-csv" class="pix-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Otro banco (archivo de tabla CSV)</h2>
+          <p class="text-xs text-slate-400">
+            Sube el archivo CSV que entrega tu banco o pega su contenido. El programa busca automáticamente las columnas de fecha, hora, monto y nombre; si no logra reconocer alguna, te lo avisa sin inventar datos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="csv-nombre-banco" class="block text-[11px] font-medium text-slate-300 mb-1">Nombre del banco (opcional)</label>
+            <input type="text" id="csv-nombre-banco" value="Otro banco" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+          </div>
+          <div>
+            <label for="csv-archivo" class="block text-[11px] font-medium text-slate-300 mb-1">Subir archivo CSV</label>
+            <input type="file" id="csv-archivo" accept=".csv,.txt" class="w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/15 file:text-emerald-300 hover:file:bg-emerald-500/25">
+          </div>
+          <div>
+            <button type="button" id="btn-leer-csv-archivo" class="w-full py-2 px-4 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs transition">
+              Leer archivo CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-800">
+          <label for="csv-texto-pegar" class="block text-[11px] font-medium text-slate-400">O pega aquí el texto del informe CSV</label>
+          <textarea id="csv-texto-pegar" rows="4" placeholder="Data;Hora;Pagador;Valor&#10;28/11/2026;14:22;MARIA SILVA;1.250,50" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-100 focus:outline-none"></textarea>
+          <div class="flex justify-end">
+            <button type="button" id="btn-leer-csv-texto" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold rounded-xl text-xs transition">
+              Leer texto pegado
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagnóstico de columnas detectadas -->
+        <div id="csv-diagnostico" class="hidden rounded-xl p-3.5 border text-xs space-y-1.5"></div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                <th class="py-2 pr-3">Fecha y hora</th>
+                <th class="py-2 pr-3">Nombre / detalle</th>
+                <th class="py-2 pr-3 text-right">Monto (R$)</th>
+                <th class="py-2 pr-3">Cliente propuesto</th>
+                <th class="py-2">Seguridad y motivo</th>
+              </tr>
+            </thead>
+            <tbody id="csv-tbody" class="divide-y divide-slate-800/70">
+              <tr><td colspan="5" class="py-6 text-center text-slate-400">Sube un archivo CSV o pega las líneas para analizarlas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 5: LISTA DE CONFERENCIA (MARCAS «x» Y «2»)                  -->
+    <!-- =================================================================== -->
+    <section id="panel-conferencia" class="pix-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Lista de Conferencia (marcas «x» y «2»)</h2>
+          <p class="text-xs text-slate-400">
+            Pega aquí la lista de pagos revisados por Conferencia. Los marcados con <strong>x</strong> salen como <strong>NO ENTRÓ</strong>, los marcados con <strong>2</strong> salen como <strong>DUPLICADO</strong> y los casos dudosos salen <strong>POR CONFIRMAR</strong>; ninguno de ellos se suma al total.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="conf-texto-pegar" class="block text-xs font-medium text-slate-300">
+            Pega las líneas de pagos (una por línea)
+          </label>
+          <textarea id="conf-texto-pegar" rows="5" placeholder="Ejemplo:&#10;R$ 200,00&#10;x R$ 500,00&#10;2 R$ 350,00&#10;2 500" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-3 text-xs font-mono text-slate-100 focus:outline-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="conf-info-resumen" class="text-xs text-slate-400">Un «2» dentro del monto (como R$ 200,00) sí se suma; si hay duda queda POR CONFIRMAR.</span>
+            <button type="button" id="btn-leer-conferencia" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs transition">
+              Revisar lista y calcular total
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Total válido (R$)</p>
+            <p id="kpi-conf-total-rs" class="text-lg font-extrabold text-emerald-400 font-mono mt-0.5">R$ 0,00</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Pagos válidos</p>
+            <p id="kpi-conf-validos" class="text-lg font-extrabold text-white mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-950 border border-rose-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">No entró («x»)</p>
+            <p id="kpi-conf-no-entro" class="text-lg font-extrabold text-rose-400 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-950 border border-fuchsia-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Duplicado («2»)</p>
+            <p id="kpi-conf-duplicados" class="text-lg font-extrabold text-fuchsia-300 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400">Por confirmar</p>
+            <p id="kpi-conf-por-confirmar" class="text-lg font-extrabold text-amber-300 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800 uppercase text-[10px]">
+                <th class="py-2 pr-3">Línea original</th>
+                <th class="py-2 pr-3">Quien pagó</th>
+                <th class="py-2 pr-3 text-right">Monto (R$)</th>
+                <th class="py-2 pr-3">Estado</th>
+                <th class="py-2 pr-3">¿Suma?</th>
+                <th class="py-2 pr-3">Cliente propuesto</th>
+                <th class="py-2">Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="conf-tbody" class="divide-y divide-slate-800/70">
+              <tr><td colspan="7" class="py-6 text-center text-slate-400">Pega las líneas de Conferencia y pulsa «Revisar lista y calcular total».</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Avisos flotantes -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <script src="pix.js"></script>
+</body>
+</html>

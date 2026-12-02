@@ -1,0 +1,21 @@
+{
+  "_aviso": "ARCHIVO DE EJEMPLO INVENTADO PARA PRUEBAS (NO SON DATOS REALES)",
+  "es_ejemplo": true,
+  "fecha": "2026-11-30",
+  "grupo": "Ejemplo - Grupo Centro",
+  "tipo_planilla": "HOJA_CLIENTE",
+  "estado": "EN_REVISION",
+  "cerrado": false,
+  "moneda": "Bs",
+  "saldo_final": -840.25,
+  "total_reales": 3200.0,
+  "total_bolivianos": 8040.25,
+  "movimientos": 8,
+  "dudas": [
+    "Pago QR de Bs 350,00 sin monto escrito en el chat (POR CONFIRMAR)",
+    "Comprobante de R$ 200,00 con pagador nuevo (POR CONFIRMAR)"
+  ],
+  "comprobantes_repetidos": [],
+  "responsable": "Operador Ejemplo 2",
+  "actualizado_en": "2026-11-30T21:25:00"
+}

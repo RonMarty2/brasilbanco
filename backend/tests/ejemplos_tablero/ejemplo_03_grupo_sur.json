@@ -1,0 +1,27 @@
+{
+  "_aviso": "ARCHIVO DE EJEMPLO INVENTADO PARA PRUEBAS (NO SON DATOS REALES)",
+  "es_ejemplo": true,
+  "fecha": "2026-11-30",
+  "grupo": "Ejemplo - Grupo Sur",
+  "tipo_planilla": "CAIXA",
+  "estado": "CON_ALERTA",
+  "cerrado": false,
+  "moneda": "Bs",
+  "saldo_final": 410.0,
+  "total_reales": 2100.0,
+  "total_bolivianos": 4315.0,
+  "movimientos": 6,
+  "dudas": [
+    "Falta confirmar saldo del día anterior (POR CONFIRMAR)"
+  ],
+  "comprobantes_repetidos": [
+    {
+      "id_comprobante": "EJEMPLO-PIX-9001",
+      "monto": 500.0,
+      "moneda": "R$",
+      "detalle": "Comprobante enviado dos veces en el mismo grupo (dato de ejemplo)"
+    }
+  ],
+  "responsable": "Operador Ejemplo 1",
+  "actualizado_en": "2026-11-30T21:40:00"
+}

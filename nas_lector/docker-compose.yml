@@ -1,0 +1,21 @@
+# /volume1/docker/lector_wa/docker-compose.yml  -- NO arrancar hasta que el paso 2 este aprobado.
+services:
+  lector_wa:
+    build: .
+    image: lector_wa:local
+    container_name: lector_wa
+    restart: "no"            # pasar a unless-stopped solo con el OK de Ronald
+    mem_limit: 700m
+    memswap_limit: 900m
+    shm_size: 256m           # Chromium necesita /dev/shm
+    cpus: 1.0
+    environment:
+      - TZ=America/La_Paz
+      - MODO=${MODO:-qr}     # qr = solo deja QR_NAS.png y espera el escaneo; vigilar = lector cada MINUTOS
+      - HORA_INICIO=${HORA_INICIO:-6}
+      - HORA_FIN=${HORA_FIN:-23}
+      - MINUTOS=${MINUTOS:-5}
+    volumes:
+      - ./lector:/app/lector:ro        # lector_wa.py, comun.py, exportar_dia.py (copiados de la PC)
+      - ./wa_perfil:/data/wa_perfil    # perfil persistente de WhatsApp Web (sesion vinculada)
+      - ./wa_vivo:/data/wa_vivo        # mensajes.jsonl, media, QR_NAS.png

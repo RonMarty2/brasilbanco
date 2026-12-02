@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cierre de la noche · NC Vargas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .fila-grupo { cursor: pointer; transition: background-color 0.15s ease; }
+    .fila-grupo:hover { background-color: rgba(30, 41, 59, 0.75); }
+    .fila-grupo.seleccionada { background-color: rgba(16, 185, 129, 0.14); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="/pwa/inicio.html" class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-base">
+          NC
+        </a>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Cierre de la noche</h1>
+          <p class="text-[11px] text-slate-400">Arma las cajas del día y revisa las dudas antes de enviar</p>
+        </div>
+      </div>
+      <a href="/pwa/inicio.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+        ← Puestos
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+
+    <!-- Controles principales -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+            <span>🌙</span>
+            <span>Cajas del día</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Elige el día, pulsa «Armar todas» y toca cada cliente para revisar sus dudas y bajar su Excel.
+          </p>
+        </div>
+        <span id="cierre-dia-etiqueta" class="text-xs font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-xl self-start">
+          —
+        </span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="cierre-dia-input" class="block text-xs font-semibold text-slate-300 mb-1.5">
+            1. Elige el día
+          </label>
+          <input type="date" id="cierre-dia-input"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+        </div>
+
+        <button type="button" id="btn-armar-todas"
+          class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <span>⚡</span>
+          <span>Armar todas</span>
+        </button>
+
+        <button type="button" id="btn-ver-grupos"
+          class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold rounded-xl text-xs transition">
+          Ver grupos del día
+        </button>
+      </div>
+    </section>
+
+    <!-- Cargando -->
+    <div id="cierre-cargando" class="hidden bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 text-center space-y-2">
+      <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-emerald-500 border-t-transparent"></div>
+      <p id="cierre-cargando-texto" class="text-sm font-semibold text-white">Armando las cajas del día...</p>
+      <p class="text-xs text-slate-400">Esto puede tardar unos segundos si hay fotos por leer.</p>
+    </div>
+
+    <!-- Error -->
+    <div id="cierre-error" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-2xl p-4 text-xs text-rose-200"></div>
+
+    <!-- Resumen -->
+    <div id="cierre-resumen-cards" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Grupos con movimiento</p>
+        <p id="stat-total-grupos" class="text-2xl font-extrabold text-white mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4">
+        <p class="text-xs text-emerald-300">🟢 Listos (0 dudas)</p>
+        <p id="stat-grupos-verdes" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-4">
+        <p class="text-xs text-amber-300">🟡 Con dudas por revisar</p>
+        <p id="stat-grupos-dudas" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Vista previa de grupos -->
+    <div id="cierre-preview-grupos" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Grupos con movimiento ese día</h3>
+      <div id="cierre-preview-lista" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Sin movimiento -->
+    <div id="cierre-vacio" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-2">
+      <div class="text-3xl">📭</div>
+      <h3 class="text-sm font-bold text-white">Sin movimiento en ese día</h3>
+      <p class="text-xs text-slate-400">
+        No se encontraron pedidos, comprobantes Pix ni pagos QR en ningún grupo para la fecha elegida.
+      </p>
+    </div>
+
+    <!-- Tabla por grupo -->
+    <div id="cierre-tabla-contenedor" class="hidden bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-md">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Resumen por grupo</h3>
+        <span class="text-[11px] text-slate-400">Toca un cliente para ver sus dudas y bajar el Excel</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <th class="py-3 px-4">Estado</th>
+              <th class="py-3 px-4">Cliente</th>
+              <th class="py-3 px-4 text-right">Total pagado (Bs)</th>
+              <th class="py-3 px-4 text-right">Saldo final (Bs)</th>
+              <th class="py-3 px-4 text-center">POR CONFIRMAR</th>
+            </tr>
+          </thead>
+          <tbody id="cierre-tabla-body" class="divide-y divide-slate-800/80 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Detalle del grupo seleccionado -->
+    <section id="panel-detalle-grupo" class="hidden bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 space-y-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="detalle-semaforo" class="text-lg">🟢</span>
+            <h3 id="detalle-cliente" class="text-lg font-extrabold text-white">Cliente</h3>
+          </div>
+          <p id="detalle-subtitulo" class="text-xs text-slate-400 mt-0.5">—</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="btn-bajar-excel" href="#"
+            class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl text-xs shadow-md transition inline-flex items-center gap-1.5">
+            <span>📥</span>
+            <span>Bajar Excel</span>
+          </a>
+          <button type="button" id="btn-cerrar-detalle"
+            class="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition">
+            Cerrar
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <p class="text-[11px] text-slate-400">Total pagado (Bs)</p>
+          <p id="detalle-total-bs" class="text-base font-extrabold text-white font-mono mt-0.5">0,00</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <p class="text-[11px] text-slate-400">Recibido en Pix (R$)</p>
+          <p id="detalle-total-brl" class="text-base font-extrabold text-sky-400 font-mono mt-0.5">0,00</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <p class="text-[11px] text-slate-400">Saldo de ayer</p>
+          <p id="detalle-saldo-ayer" class="text-base font-extrabold text-slate-200 font-mono mt-0.5">—</p>
+          <p id="detalle-saldo-ayer-origen" class="text-[10px] text-slate-500 mt-0.5"></p>
+        </div>
+        <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3">
+          <p class="text-[11px] text-emerald-300">Saldo final (Bs)</p>
+          <p id="detalle-saldo-final" class="text-base font-extrabold text-emerald-400 font-mono mt-0.5">0,00</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">
+          Lista «POR CONFIRMAR» (<span id="detalle-count-dudas">0</span>)
+        </h4>
+        <div id="detalle-lista-dudas" class="space-y-2"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Bloques de precio del día</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <th class="py-2 px-3 text-left">Precio</th>
+                <th class="py-2 px-3 text-right">Pedidos</th>
+                <th class="py-2 px-3 text-right">Pagado (Bs)</th>
+                <th class="py-2 px-3 text-right">Pix (R$)</th>
+                <th class="py-2 px-3 text-right">Saldo bloque</th>
+              </tr>
+            </thead>
+            <tbody id="detalle-bloques-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Comparar con tu caja hecha a mano</h4>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Sube tu archivo Excel (.xlsx) para comprobar si cuadra exacto o en qué precio hay diferencia.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+          <input type="file" id="input-comparar-real" accept=".xlsx"
+            class="flex-1 text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-emerald-300 hover:file:bg-slate-700">
+          <button type="button" id="btn-comparar-real"
+            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-emerald-300 font-bold rounded-xl text-xs transition">
+            Comparar ahora
+          </button>
+        </div>
+        <div id="detalle-comparacion-resultado" class="hidden space-y-2.5 pt-2 border-t border-slate-800"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/pwa/cierre.js"></script>
+</body>
+</html>

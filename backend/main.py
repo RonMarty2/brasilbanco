@@ -2,6 +2,7 @@ import os
 import shutil
 import json
 import sqlite3
+import tempfile
 from contextlib import asynccontextmanager
 from typing import Optional, List, Dict, Any
 from pathlib import Path
@@ -23,6 +24,7 @@ import reconciler
 import sheets_sync
 import parsers
 import backup
+import cierre
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 EXTENSIONES_IMAGEN_PDF = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
@@ -684,6 +686,129 @@ def obtener_historial_cierres(
 def obtener_estadisticas(user: Dict[str, Any] = Depends(usuario_actual)):
     hoy = db.hoy_negocio()
     return db.get_estadisticas_hoy(hoy)
+
+
+# ----------------------------------------------------
+# ENDPOINTS: CIERRE DE LA NOCHE (CAIXA POR GRUPOS)
+# ----------------------------------------------------
+class ArmarCierreDiaRequest(BaseModel):
+    dia: str
+
+
+class ArmarCierreGrupoRequest(BaseModel):
+    dia: str
+    cliente: str
+
+
+@app.get("/api/cierre/grupos")
+def listar_grupos_cierre(dia: str):
+    """Lista los grupos con movimiento real en el dia indicado."""
+    try:
+        _, dia_fmt = cierre.normalizar_dia(dia)
+        grupos = cierre.listar_grupos_con_movimiento(dia_fmt)
+        return {
+            "dia": dia_fmt,
+            "total_grupos": len(grupos),
+            "grupos": grupos,
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@app.post("/api/cierre/armar")
+def armar_cierre_todos(payload: ArmarCierreDiaRequest):
+    """Arma la CAIXA de todos los grupos con movimiento del dia."""
+    try:
+        return cierre.armar_cierre_dia(dia=payload.dia)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@app.post("/api/cierre/armar-grupo")
+def armar_cierre_un_grupo(payload: ArmarCierreGrupoRequest):
+    """Arma la CAIXA de un solo grupo para el dia indicado."""
+    try:
+        return cierre.armar_caixa_grupo(
+            dia=payload.dia,
+            cliente_o_archivo=payload.cliente,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@app.get("/api/cierre/excel")
+def descargar_excel_cierre(dia: str, archivo: str):
+    """Descarga el archivo Excel generado para un grupo y dia."""
+    try:
+        ruta = cierre.resolver_excel_seguro(dia, archivo)
+        return FileResponse(
+            ruta,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename=ruta.name,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@app.post("/api/cierre/comparar")
+async def comparar_cierre_con_real(
+    dia: str = Form(...),
+    cliente: str = Form(...),
+    archivo_real: UploadFile = File(...),
+):
+    """Compara la CAIXA armada por el programa contra una CAIXA real (.xlsx) subida."""
+    nombre_archivo = Path(archivo_real.filename or "caixa_real.xlsx").name
+    if not nombre_archivo.lower().endswith(".xlsx"):
+        raise HTTPException(status_code=400, detail="El archivo debe ser un Excel (.xlsx).")
+
+    contenido = await archivo_real.read()
+    if len(contenido) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Archivo demasiado grande (máximo 10 MB).")
+
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False) as tmp:
+            tmp.write(contenido)
+            tmp_path = Path(tmp.name)
+
+        resultado = cierre.armar_caixa_grupo(
+            dia=dia,
+            cliente_o_archivo=cliente,
+            ruta_real=tmp_path,
+        )
+        return resultado
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    finally:
+        if tmp_path and tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
+# ----------------------------------------------------
+# APPS 2, 3 y 5 (01-12): hoja por cliente, Pix/BB/abiertos y tablero del jefe
+# ----------------------------------------------------
+import hoja_cliente  # noqa: E402
+import pix_bb  # noqa: E402
+import tablero  # noqa: E402
+
+app.include_router(hoja_cliente.router)
+app.include_router(pix_bb.router)
+app.include_router(tablero.router)
 
 
 # ----------------------------------------------------

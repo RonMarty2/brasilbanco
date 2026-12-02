@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero del jefe — Resumen diario</title>
+  <meta name="theme-color" content="#0F172A">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                500: "#10B981",
+                600: "#059669"
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    /* Respaldo visual mínimo por si se abre sin conexión a estilos externos */
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .oculto, .hidden { display: none !important; }  /* sin internet (Tailwind no carga) los avisos siguen ocultos */
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen pb-14">
+
+  <!-- Barra superior -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow">
+          NC
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white leading-tight">Tablero del jefe</h1>
+          <p class="text-xs text-slate-400">Resumen diario de grupos, cierres, saldos y avisos</p>
+        </div>
+      </div>
+
+      <!-- Filtro por día -->
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="filtro-fecha" class="text-xs text-slate-300 font-medium">Día:</label>
+        <input
+          type="date"
+          id="filtro-fecha"
+          class="bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
+        >
+        <button
+          type="button"
+          id="btn-hoy"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+        >
+          Hoy
+        </button>
+        <button
+          type="button"
+          id="btn-actualizar"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-slate-950 transition"
+        >
+          Actualizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Accesos rápidos a días con cierres -->
+    <div id="barra-dias" class="hidden max-w-5xl mx-auto mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto text-xs">
+      <span class="text-slate-400 shrink-0">Días con datos:</span>
+      <div id="lista-dias-rapidos" class="flex items-center gap-1.5"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Aviso de error de carga -->
+    <div id="banner-error" class="hidden bg-rose-950/70 border border-rose-500/50 text-rose-200 rounded-2xl p-4 text-sm"></div>
+
+    <!-- Aviso de registros que no se pudieron leer -->
+    <div id="banner-archivos-error" class="hidden bg-amber-950/60 border border-amber-500/40 text-amber-200 rounded-2xl p-3.5 text-xs"></div>
+
+    <!-- Tarjetas de totales arriba -->
+    <section aria-label="Totales del día" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
+        <p class="text-[11px] text-slate-400 font-medium">Grupos con movimiento</p>
+        <p id="kpi-grupos-movimiento" class="text-2xl font-extrabold text-white mt-1">0</p>
+        <p id="kpi-grupos-cierres" class="text-[11px] text-slate-400 mt-1">0 cerrados · 0 pendientes</p>
+      </div>
+
+      <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-3.5 shadow-sm">
+        <p class="text-[11px] text-slate-400 font-medium">Saldo a favor</p>
+        <p id="kpi-saldo-favor" class="text-lg font-extrabold text-emerald-400 mt-1">Bs 0,00</p>
+        <p class="text-[11px] text-slate-400 mt-1">Nos deben los grupos</p>
+      </div>
+
+      <div class="bg-slate-900 border border-rose-500/30 rounded-2xl p-3.5 shadow-sm">
+        <p class="text-[11px] text-slate-400 font-medium">Saldo en contra</p>
+        <p id="kpi-saldo-contra" class="text-lg font-extrabold text-rose-400 mt-1">Bs 0,00</p>
+        <p class="text-[11px] text-slate-400 mt-1">Debemos a los grupos</p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
+        <p class="text-[11px] text-slate-400 font-medium">Saldo neto del día</p>
+        <p id="kpi-saldo-neto" class="text-lg font-extrabold text-white mt-1">Bs 0,00</p>
+        <p id="kpi-saldo-neto-detalle" class="text-[11px] text-slate-400 mt-1">Cuadrado</p>
+      </div>
+
+      <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-3.5 shadow-sm">
+        <p class="text-[11px] text-slate-400 font-medium">Dudas por confirmar</p>
+        <p id="kpi-dudas" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+        <p class="text-[11px] text-slate-400 mt-1">Puntos pendientes</p>
+      </div>
+
+      <div class="bg-slate-900 border border-rose-500/40 rounded-2xl p-3.5 shadow-sm">
+        <p class="text-[11px] text-slate-400 font-medium">Comprobantes repetidos</p>
+        <p id="kpi-repetidos" class="text-2xl font-extrabold text-rose-400 mt-1">0</p>
+        <p class="text-[11px] text-slate-400 mt-1">Avisos para revisar</p>
+      </div>
+    </section>
+
+    <!-- Panel de avisos de comprobantes repetidos -->
+    <section id="panel-repetidos" class="hidden bg-rose-950/40 border border-rose-500/40 rounded-2xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-rose-300">Avisos de comprobante repetido</h2>
+        <span id="badge-total-repetidos" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-500/40">0</span>
+      </div>
+      <div id="lista-repetidos" class="space-y-2 text-xs"></div>
+    </section>
+
+    <!-- Filtros por semáforo y buscador -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" id="filtros-semaforo">
+        <button type="button" data-color="todos" class="filtro-sem px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
+          Todos (<span id="count-todos">0</span>)
+        </button>
+        <button type="button" data-color="rojo" class="filtro-sem px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-rose-500/50 transition">
+          🔴 Con alerta (<span id="count-rojo">0</span>)
+        </button>
+        <button type="button" data-color="amarillo" class="filtro-sem px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition">
+          🟡 Por revisar (<span id="count-amarillo">0</span>)
+        </button>
+        <button type="button" data-color="verde" class="filtro-sem px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition">
+          🟢 Cerrados (<span id="count-verde">0</span>)
+        </button>
+      </div>
+
+      <input
+        type="search"
+        id="buscar-grupo"
+        placeholder="Buscar grupo..."
+        class="w-full sm:w-64 bg-slate-900 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
+      >
+    </section>
+
+    <!-- Estado de carga -->
+    <div id="estado-cargando" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-400">
+      Cargando resumen del día...
+    </div>
+
+    <!-- Estado vacío -->
+    <div id="estado-vacio" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-2">
+      <p class="text-base font-bold text-slate-200">No hay cierres guardados para este día</p>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Elige otra fecha arriba o vuelve cuando el equipo haya cargado las cajas del día.
+      </p>
+    </div>
+
+    <!-- Lista de grupos con semáforo -->
+    <section id="lista-grupos" class="space-y-3" aria-label="Grupos del día"></section>
+
+    <!-- Pie informativo -->
+    <footer class="pt-4 border-t border-slate-900 text-center text-[11px] text-slate-500">
+      Vista solo de consulta: desde aquí no se envían mensajes, no se hacen pagos ni se entra a bancos.
+    </footer>
+  </main>
+
+  <script src="jefe.js"></script>
+</body>
+</html>

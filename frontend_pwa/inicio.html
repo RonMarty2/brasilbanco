@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NC Vargas · Menú de puestos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-base">
+          NC
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight">NC Vargas · Programa diario</h1>
+          <p class="text-[11px] text-slate-400">Remesas Brasil ⇄ Bolivia · Todo se revisa antes de enviar</p>
+        </div>
+      </div>
+      <a href="/pwa/index.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+        App de comprobantes
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <div class="space-y-1.5">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white">Elige tu puesto de trabajo</h2>
+      <p class="text-sm text-slate-400">
+        Hoy está listo tu puesto de <strong class="text-emerald-300">Cierre de la noche</strong>. Los otros cuatro puestos se irán activando paso a paso.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <!-- 1. Cierre de la noche (ACTIVO) -->
+      <a href="/pwa/cierre.html"
+        class="block bg-slate-900 hover:bg-slate-800/90 border-2 border-emerald-500/70 hover:border-emerald-400 rounded-2xl p-5 shadow-lg transition flex flex-col justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">🌙</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              Listo para usar
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Cierre de la noche</h3>
+            <p class="text-xs text-emerald-300/90 font-medium">Puesto de Ronald</p>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Arma la caja de cada grupo con movimiento del día, compara contra tu hoja y resalta en POR CONFIRMAR lo dudoso junto a su foto.
+          </p>
+        </div>
+        <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-400">
+          <span>Abrir cierre de la noche</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 2. Jefe (EN CONSTRUCCIÓN) -->
+      <button type="button" class="puesto-en-construccion text-left bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 transition flex flex-col justify-between gap-4"
+        data-puesto="Jefe"
+        data-descripcion="Muestra un tablero con los ~70 grupos: qué cajas ya cerraron, saldos a favor o en contra y alertas de errores o repetidos.">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">📋</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              En construcción
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Jefe</h3>
+            <p class="text-xs text-slate-400">Carlos Vargas</p>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Muestra un tablero con los ~70 grupos: qué cajas ya cerraron, saldos a favor o en contra y alertas de errores o repetidos.
+          </p>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 text-[11px] text-slate-500 font-medium">Próximamente</div>
+      </button>
+
+      <!-- 3. Pagos / José (EN CONSTRUCCIÓN) -->
+      <button type="button" class="puesto-en-construccion text-left bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 transition flex flex-col justify-between gap-4"
+        data-puesto="Pagos / José"
+        data-descripcion="Avisa al instante si un Pix ya cayó en el banco (semáforo verde, amarillo o rojo), alerta si está repetido y registra cada foto QR pagada.">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">🚀</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              En construcción
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Pagos / José</h3>
+            <p class="text-xs text-slate-400">Atención y pagos del día</p>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Avisa al instante si un Pix ya cayó en el banco con semáforo, alerta si está repetido y registra cada foto QR pagada.
+          </p>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 text-[11px] text-slate-500 font-medium">Próximamente</div>
+      </button>
+
+      <!-- 4. Anotar Pix (EN CONSTRUCCIÓN) -->
+      <button type="button" class="puesto-en-construccion text-left bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 transition flex flex-col justify-between gap-4"
+        data-puesto="Anotar Pix"
+        data-descripcion="Propone el cliente de cada Pix cruzando las fotos de los grupos con el historial de pagadores y lista los pagos abiertos del día anterior.">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">🏷️</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              En construcción
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Anotar Pix</h3>
+            <p class="text-xs text-slate-400">Etiquetado diario (Bass)</p>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Propone el cliente de cada Pix cruzando las fotos de los grupos con el historial de pagadores y lista los pagos abiertos del día anterior.
+          </p>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 text-[11px] text-slate-500 font-medium">Próximamente</div>
+      </button>
+
+      <!-- 5. Extracto BB (EN CONSTRUCCIÓN) -->
+      <button type="button" class="puesto-en-construccion text-left bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 transition flex flex-col justify-between gap-4"
+        data-puesto="Extracto BB"
+        data-descripcion="Lee la tabla del Banco do Brasil que ya abriste en tu pantalla con un clic (sin claves ni entrar solo) y propone el cliente de cada depósito.">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">🏦</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              En construcción
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Extracto BB</h3>
+            <p class="text-xs text-slate-400">Depósitos del Banco do Brasil</p>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Lee la tabla del Banco do Brasil que ya abriste en tu pantalla con un clic (sin claves) y propone el cliente de cada depósito.
+          </p>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 text-[11px] text-slate-500 font-medium">Próximamente</div>
+      </button>
+
+    </div>
+
+    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-xs text-slate-400 leading-relaxed">
+      <strong class="text-slate-200">Regla de seguridad:</strong> este programa nunca escribe en WhatsApp, nunca entra a los bancos y nunca envía una planilla sin que tú la revises primero.
+    </div>
+  </main>
+
+  <div id="modal-construccion" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">En construcción</span>
+        <button type="button" id="btn-cerrar-modal-construccion" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="modal-construccion-titulo" class="text-lg font-extrabold text-white">Puesto</h3>
+        <p id="modal-construccion-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+      <p class="text-xs text-slate-400">
+        Por ahora solo funciona <strong class="text-emerald-300">Cierre de la noche</strong>. Este puesto se activará en las siguientes etapas.
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="btn-modal-entendido" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">Entendido</button>
+        <a href="/pwa/cierre.html" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-slate-950 transition">Ir a Cierre de la noche</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/pwa/cierre.js"></script>
+</body>
+</html>

@@ -1,0 +1,997 @@
+=== DETALLE DE PRUEBAS CIERRE NOCTURNO ===
+
+--- HELIO 21/10/2026 (OK) ---
+{
+  "dia": "21/10/2026",
+  "cliente": "HELIO",
+  "archivo_chat": "HELIO - NC VARGAS.txt",
+  "con_multimedia": true,
+  "total": 85870.38,
+  "total_enviamos_bs": 85870.38,
+  "total_enviou_brl": 36935.88,
+  "saldo_hoy": 507.27,
+  "saldo_ayer": 155.29,
+  "saldo_ayer_origen": "21/10/2026 00:18",
+  "saldo_final": 662.56,
+  "saldo_chat_noche": 662.56,
+  "bloques": [
+    {
+      "taxa": 2.34,
+      "nota": "",
+      "pedidos": 42,
+      "pix": 43,
+      "total_enviamos_bs": 44489.67,
+      "total_enviou_brl": 19137.7,
+      "saldo_bloque": 292.55
+    },
+    {
+      "taxa": 2.345,
+      "nota": "",
+      "pedidos": 6,
+      "pix": 6,
+      "total_enviamos_bs": 6901.46,
+      "total_enviou_brl": 2960.0,
+      "saldo_bloque": 39.74
+    },
+    {
+      "taxa": 2.335,
+      "nota": "",
+      "pedidos": 15,
+      "pix": 16,
+      "total_enviamos_bs": 31177.83,
+      "total_enviou_brl": 13421.27,
+      "saldo_bloque": 160.84
+    },
+    {
+      "taxa": 2.34,
+      "nota": "tras cierre",
+      "pedidos": 3,
+      "pix": 3,
+      "total_enviamos_bs": 3301.42,
+      "total_enviou_brl": 1416.91,
+      "saldo_bloque": 14.15
+    },
+    {
+      "taxa": 1.605,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.61,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.615,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    }
+  ],
+  "por_confirmar": [],
+  "cantidad_dudas": 0,
+  "semaforo": "verde",
+  "avisos_informativos": [
+    "Taxa al arrancar leída del saludo de la mañana: 2,34",
+    "Bloque 2,335: precio 2.32 (no 2.33)"
+  ],
+  "excel_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_helio_21_10_cuadra_exacto0\\CAIXA_HELIO_21.10.2026.xlsx",
+  "excel_nombre": "CAIXA_HELIO_21.10.2026.xlsx",
+  "comparacion": {
+    "ruta_real": "C:\\Users\\lmigu\\SynologyDrive\\10.TRABAJO_LOCAL\\brasilbanco\\RONALD\\_whatsapp_excel\\HELIO 21.10.2026.xlsx",
+    "archivo_real": "HELIO 21.10.2026.xlsx",
+    "cuadra": true,
+    "saldo_ayer_prog": 155.29,
+    "saldo_ayer_real": 155.29,
+    "dif_saldo_ayer": 0.0,
+    "saldo_final_prog": 662.56,
+    "saldo_final_real": 662.56,
+    "diferencia_total": 0.0,
+    "enviamos_total_prog": 85870.38,
+    "enviamos_total_real": 85870.38,
+    "dif_enviamos_total": 0.0,
+    "enviou_total_prog": 36935.88,
+    "enviou_total_real": 36935.88,
+    "dif_enviou_total": 0.0,
+    "por_bloque": [
+      {
+        "taxa": 2.34,
+        "pedidos_prog": 45,
+        "pedidos_real": 45,
+        "pix_prog": 46,
+        "pix_real": 46,
+        "enviou_prog": 20554.61,
+        "enviou_real": 20554.61,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 47791.09,
+        "enviamos_real": 47791.09,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 306.7,
+        "saldo_bloque_real": 306.7,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 2.345,
+        "pedidos_prog": 6,
+        "pedidos_real": 6,
+        "pix_prog": 6,
+        "pix_real": 6,
+        "enviou_prog": 2960.0,
+        "enviou_real": 2960.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 6901.46,
+        "enviamos_real": 6901.46,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 39.74,
+        "saldo_bloque_real": 39.74,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 2.335,
+        "pedidos_prog": 15,
+        "pedidos_real": 15,
+        "pix_prog": 16,
+        "pix_real": 16,
+        "enviou_prog": 13421.27,
+        "enviou_real": 13421.27,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 31177.83,
+        "enviamos_real": 31177.83,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 160.84,
+        "saldo_bloque_real": 160.84,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 1.605,
+        "pedidos_prog": 0,
+        "pedidos_real": 0,
+        "pix_prog": 0,
+        "pix_real": 0,
+        "enviou_prog": 0.0,
+        "enviou_real": 0.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 0.0,
+        "enviamos_real": 0.0,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 0.0,
+        "saldo_bloque_real": 0.0,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 1.61,
+        "pedidos_prog": 0,
+        "pedidos_real": 0,
+        "pix_prog": 0,
+        "pix_real": 0,
+        "enviou_prog": 0.0,
+        "enviou_real": 0.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 0.0,
+        "enviamos_real": 0.0,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 0.0,
+        "saldo_bloque_real": 0.0,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 1.615,
+        "pedidos_prog": 0,
+        "pedidos_real": 0,
+        "pix_prog": 0,
+        "pix_real": 0,
+        "enviou_prog": 0.0,
+        "enviou_real": 0.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 0.0,
+        "enviamos_real": 0.0,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 0.0,
+        "saldo_bloque_real": 0.0,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      }
+    ]
+  },
+  "json_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_helio_21_10_cuadra_exacto0\\HELIO.json"
+}
+
+--- KARINA 30/11/2026 (OK) ---
+{
+  "dia": "30/11/2026",
+  "cliente": "KARINA",
+  "archivo_chat": "KARINA - NC VARGAS.txt",
+  "con_multimedia": false,
+  "total": 66694.22,
+  "total_enviamos_bs": 66694.22,
+  "total_enviou_brl": 0.0,
+  "saldo_hoy": 0.0,
+  "saldo_ayer": 1486.92,
+  "saldo_ayer_origen": "28/11/2026 23:21",
+  "saldo_final": 1486.92,
+  "saldo_chat_noche": null,
+  "bloques": [
+    {
+      "taxa": 2.14,
+      "nota": "",
+      "pedidos": 19,
+      "pix": 0,
+      "total_enviamos_bs": 22630.72,
+      "total_enviou_brl": 0,
+      "saldo_bloque": -22630.72
+    },
+    {
+      "taxa": 2.135,
+      "nota": "",
+      "pedidos": 12,
+      "pix": 0,
+      "total_enviamos_bs": 12708.7,
+      "total_enviou_brl": 0,
+      "saldo_bloque": -12708.7
+    },
+    {
+      "taxa": 2.13,
+      "nota": "",
+      "pedidos": 4,
+      "pix": 0,
+      "total_enviamos_bs": 31354.8,
+      "total_enviou_brl": 0,
+      "saldo_bloque": -31354.8
+    },
+    {
+      "taxa": 1.655,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.605,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.61,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.615,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    }
+  ],
+  "por_confirmar": [
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 08:16 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 10:44 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 10:46 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 10:47 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 10:48 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 10:49 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 10:57 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:02 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:04 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:05 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:11 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:20 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:21 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:22 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:23 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:24 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:35 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:41 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:42 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:43 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:53 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:54 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 11:57 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 12:15 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 12:16 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 13:26 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 14:34 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:07 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:09 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:28 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:31 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:32 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (@Dr.J.Josseth) envió <Multimedia omitido> a las 15:33 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:35 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:38 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:39 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:42 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 15:47 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 17:31 (bloque 2,135) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 18:34 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+55 11 91593-3645) envió <Multimedia omitido> a las 18:44 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "10:44",
+      "motivo": "Faltan las fotos de los Pix para sumar los reales enviados (ENVIOU vacío)",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "08:16",
+      "motivo": "Faltan 73 fotos o comprobantes del cliente (chat exportado sin archivos)",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "11:24",
+      "motivo": "Se eliminaron 4 mensajes en el chat (11:24, 11:24, 15:31, 15:31); revisa si faltó algún monto",
+      "archivo_foto": null
+    }
+  ],
+  "cantidad_dudas": 44,
+  "semaforo": "amarillo",
+  "avisos_informativos": [
+    "Taxa al arrancar leída del saludo de la mañana: 2,14"
+  ],
+  "excel_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_karina_30_110\\CAIXA_KARINA_30.11.2026.xlsx",
+  "excel_nombre": "CAIXA_KARINA_30.11.2026.xlsx",
+  "comparacion": null,
+  "json_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_karina_30_110\\KARINA.json"
+}
+
+--- LIDIANE 30/11/2026 (OK) ---
+{
+  "dia": "30/11/2026",
+  "cliente": "LIDIANE",
+  "archivo_chat": "LIDIANE - NC VARGAS.txt",
+  "con_multimedia": false,
+  "total": 100835.0,
+  "total_enviamos_bs": 100835.0,
+  "total_enviou_brl": 0.0,
+  "saldo_hoy": 0.0,
+  "saldo_ayer": 72850.01,
+  "saldo_ayer_origen": "28/11/2026 23:36",
+  "saldo_final": 72850.01,
+  "saldo_chat_noche": null,
+  "bloques": [
+    {
+      "taxa": 2.14,
+      "nota": "",
+      "pedidos": 2,
+      "pix": 0,
+      "total_enviamos_bs": 100835.0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": -100835.0
+    },
+    {
+      "taxa": 1.64,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.65,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.655,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.605,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.61,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    },
+    {
+      "taxa": 1.615,
+      "nota": "",
+      "pedidos": 0,
+      "pix": 0,
+      "total_enviamos_bs": 0,
+      "total_enviou_brl": 0,
+      "saldo_bloque": 0.0
+    }
+  ],
+  "por_confirmar": [
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 09:30 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 10:34 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 10:39 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 10:48 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 10:52 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (Helio) envió <Multimedia omitido> a las 11:02 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 11:44 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 11:45 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 11:48 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 11:49 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 12:03 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 12:09 (bloque __ini__) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "",
+      "motivo": "POR CONFIRMAR: cliente (+591 73648129) envió <Multimedia omitido> a las 13:22 (bloque 2,13) — falta archivo en la exportación",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "09:30",
+      "motivo": "Faltan las fotos de los Pix para sumar los reales enviados (ENVIOU vacío)",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "09:30",
+      "motivo": "Faltan 16 fotos o comprobantes del cliente (chat exportado sin archivos)",
+      "archivo_foto": null
+    },
+    {
+      "monto": 50000.0,
+      "hora": "09:30",
+      "motivo": "El cliente pidió pagar «do saldo» (con su saldo a favor, sin Pix nuevo)",
+      "archivo_foto": null
+    },
+    {
+      "monto": 1584.4,
+      "hora": "11:10",
+      "motivo": "Se avisó que un comprobante no corresponde a la empresa; verifica no sumarlo",
+      "archivo_foto": null
+    },
+    {
+      "monto": null,
+      "hora": "09:27",
+      "motivo": "Se eliminaron 2 mensajes en el chat (09:27, 11:07); revisa si faltó algún monto",
+      "archivo_foto": null
+    }
+  ],
+  "cantidad_dudas": 18,
+  "semaforo": "amarillo",
+  "avisos_informativos": [
+    "Taxa al arrancar leída del saludo de la mañana: 2,14"
+  ],
+  "excel_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_lidiane_30_110\\CAIXA_LIDIANE_30.11.2026.xlsx",
+  "excel_nombre": "CAIXA_LIDIANE_30.11.2026.xlsx",
+  "comparacion": null,
+  "json_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_lidiane_30_110\\LIDIANE.json"
+}
+
+--- Dia sin movimiento (29/11 real + saludos) (OK) ---
+{
+  "domingo": {
+    "dia": "29/11/2026",
+    "carpeta_chats": "C:\\Users\\lmigu\\SynologyDrive\\10.TRABAJO_LOCAL\\brasilbanco\\RONALD\\_chats",
+    "total_grupos": 0,
+    "grupos_sin_dudas": 0,
+    "grupos_con_dudas": 0,
+    "grupos": []
+  },
+  "saludos": []
+}
+
+--- Endpoints /api/cierre/* + limpieza (OK) ---
+{
+  "helio_api": {
+    "dia": "21/10/2026",
+    "cliente": "HELIO",
+    "archivo_chat": "HELIO - NC VARGAS.txt",
+    "con_multimedia": true,
+    "total": 85870.38,
+    "total_enviamos_bs": 85870.38,
+    "total_enviou_brl": 36935.88,
+    "saldo_hoy": 507.27,
+    "saldo_ayer": 155.29,
+    "saldo_ayer_origen": "21/10/2026 00:18",
+    "saldo_final": 662.56,
+    "saldo_chat_noche": 662.56,
+    "bloques": [
+      {
+        "taxa": 2.34,
+        "nota": "",
+        "pedidos": 42,
+        "pix": 43,
+        "total_enviamos_bs": 44489.67,
+        "total_enviou_brl": 19137.7,
+        "saldo_bloque": 292.55
+      },
+      {
+        "taxa": 2.345,
+        "nota": "",
+        "pedidos": 6,
+        "pix": 6,
+        "total_enviamos_bs": 6901.46,
+        "total_enviou_brl": 2960.0,
+        "saldo_bloque": 39.74
+      },
+      {
+        "taxa": 2.335,
+        "nota": "",
+        "pedidos": 15,
+        "pix": 16,
+        "total_enviamos_bs": 31177.83,
+        "total_enviou_brl": 13421.27,
+        "saldo_bloque": 160.84
+      },
+      {
+        "taxa": 2.34,
+        "nota": "tras cierre",
+        "pedidos": 3,
+        "pix": 3,
+        "total_enviamos_bs": 3301.42,
+        "total_enviou_brl": 1416.91,
+        "saldo_bloque": 14.15
+      },
+      {
+        "taxa": 1.605,
+        "nota": "",
+        "pedidos": 0,
+        "pix": 0,
+        "total_enviamos_bs": 0,
+        "total_enviou_brl": 0,
+        "saldo_bloque": 0.0
+      },
+      {
+        "taxa": 1.61,
+        "nota": "",
+        "pedidos": 0,
+        "pix": 0,
+        "total_enviamos_bs": 0,
+        "total_enviou_brl": 0,
+        "saldo_bloque": 0.0
+      },
+      {
+        "taxa": 1.615,
+        "nota": "",
+        "pedidos": 0,
+        "pix": 0,
+        "total_enviamos_bs": 0,
+        "total_enviou_brl": 0,
+        "saldo_bloque": 0.0
+      }
+    ],
+    "por_confirmar": [],
+    "cantidad_dudas": 0,
+    "semaforo": "verde",
+    "avisos_informativos": [
+      "Taxa al arrancar leída del saludo de la mañana: 2,34",
+      "Bloque 2,335: precio 2.32 (no 2.33)"
+    ],
+    "excel_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_api_cierre_endpoints0\\cierres\\2026-10-21\\cierre\\CAIXA_HELIO_21.10.2026.xlsx",
+    "excel_nombre": "CAIXA_HELIO_21.10.2026.xlsx",
+    "comparacion": null,
+    "json_path": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\pytest-of-lmigu\\pytest-17\\test_api_cierre_endpoints0\\cierres\\2026-10-21\\cierre\\HELIO.json"
+  },
+  "comparacion_api": {
+    "ruta_real": "C:\\Users\\lmigu\\AppData\\Local\\Temp\\tmpd4w7xm4i.xlsx",
+    "archivo_real": "tmpd4w7xm4i.xlsx",
+    "cuadra": true,
+    "saldo_ayer_prog": 155.29,
+    "saldo_ayer_real": 155.29,
+    "dif_saldo_ayer": 0.0,
+    "saldo_final_prog": 662.56,
+    "saldo_final_real": 662.56,
+    "diferencia_total": 0.0,
+    "enviamos_total_prog": 85870.38,
+    "enviamos_total_real": 85870.38,
+    "dif_enviamos_total": 0.0,
+    "enviou_total_prog": 36935.88,
+    "enviou_total_real": 36935.88,
+    "dif_enviou_total": 0.0,
+    "por_bloque": [
+      {
+        "taxa": 2.34,
+        "pedidos_prog": 45,
+        "pedidos_real": 45,
+        "pix_prog": 46,
+        "pix_real": 46,
+        "enviou_prog": 20554.61,
+        "enviou_real": 20554.61,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 47791.09,
+        "enviamos_real": 47791.09,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 306.7,
+        "saldo_bloque_real": 306.7,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 2.345,
+        "pedidos_prog": 6,
+        "pedidos_real": 6,
+        "pix_prog": 6,
+        "pix_real": 6,
+        "enviou_prog": 2960.0,
+        "enviou_real": 2960.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 6901.46,
+        "enviamos_real": 6901.46,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 39.74,
+        "saldo_bloque_real": 39.74,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 2.335,
+        "pedidos_prog": 15,
+        "pedidos_real": 15,
+        "pix_prog": 16,
+        "pix_real": 16,
+        "enviou_prog": 13421.27,
+        "enviou_real": 13421.27,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 31177.83,
+        "enviamos_real": 31177.83,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 160.84,
+        "saldo_bloque_real": 160.84,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 1.605,
+        "pedidos_prog": 0,
+        "pedidos_real": 0,
+        "pix_prog": 0,
+        "pix_real": 0,
+        "enviou_prog": 0.0,
+        "enviou_real": 0.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 0.0,
+        "enviamos_real": 0.0,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 0.0,
+        "saldo_bloque_real": 0.0,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 1.61,
+        "pedidos_prog": 0,
+        "pedidos_real": 0,
+        "pix_prog": 0,
+        "pix_real": 0,
+        "enviou_prog": 0.0,
+        "enviou_real": 0.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 0.0,
+        "enviamos_real": 0.0,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 0.0,
+        "saldo_bloque_real": 0.0,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      },
+      {
+        "taxa": 1.615,
+        "pedidos_prog": 0,
+        "pedidos_real": 0,
+        "pix_prog": 0,
+        "pix_real": 0,
+        "enviou_prog": 0.0,
+        "enviou_real": 0.0,
+        "dif_enviou": 0.0,
+        "enviamos_prog": 0.0,
+        "enviamos_real": 0.0,
+        "dif_enviamos": 0.0,
+        "saldo_bloque_prog": 0.0,
+        "saldo_bloque_real": 0.0,
+        "diferencia_saldo": 0.0,
+        "cuadra": true
+      }
+    ]
+  }
+}
