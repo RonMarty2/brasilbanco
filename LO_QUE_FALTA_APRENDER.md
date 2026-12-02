@@ -17,3 +17,5 @@ Ronald: «terminemos de aprender el negocio de inicio a fin sin huecos» / «tod
 | 12 | Varios precios en un día: qué precio le toca a cada Pix | Cajas reales vs hora del «❌» | COMPROBADO (fórmula real de 6/6 CAIXA multiplica cada bloque por su tasa encabezado; emparejando 500 Pix por archivo+fila en 6 días completos: 496/500 = 99,2 % siguen hora del mensaje en chat vs último «❌» —5/6 días al 100 %— vs 477/500 = 95,4 % por hora válida del comprobante −1 h; en los 21 casos decisivos donde discrepan gana hora de chat 20/21 = 95,2 %; `ENVIAMOS/ENVIOU` por fila es el precio de Helio a su cliente —274/305 = taxa−0,01—, no la tasa del bloque; 4/500 excepciones el 11.09 en bloque 2,21 tras `❌2,20❌` 13:52) |
 | 13 | Tus cierres de cada noche igual que el programa varios días | WhatsApp Web, solo leer, cada día | DESDE HOY |
 Cuando todas estén COMPROBADO (o SIN DATOS explicado) = «todo claro» (SAAS\PLAN.md) y se planifica el programa.
+
+| 01-12 | Voucher impreso BB = tasa + 0,01 (¿solo ese tipo de depósito?) · marcas «x» (no entró) y «2» (duplicado) de Romer/Nicol | Ronald, de la empresa | POR COMPROBAR en cajas pasadas y listas de Conferencia |

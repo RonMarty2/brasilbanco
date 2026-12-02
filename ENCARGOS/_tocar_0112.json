@@ -1,0 +1,1 @@
+{"pedido_app_hoja_0112.md": ["backend/hoja_cliente.py", "backend/tests/test_hoja.py", "frontend_pwa/hoja.*"], "pedido_app_pix_0112.md": ["backend/pix_bb.py", "backend/tests/test_pix.py", "frontend_pwa/pix.*"], "pedido_app_jefe_0112.md": ["backend/tablero.py", "backend/tests/test_tablero.py", "backend/tests/ejemplos_tablero/*", "frontend_pwa/jefe.*"]}

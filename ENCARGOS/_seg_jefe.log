@@ -1,0 +1,3 @@
+[segunda lectura] lanzo: C:\Program Files\Python311\python.exe C:\Users\lmigu\SynologyDrive\12.NUBES\_AGENTES_CENTRAL\motor_agy\agy_run.py --tipo segunda --nivel criterio --solo-texto --pedido C:\Users\lmigu\SynologyDrive\10.TRABAJO_LOCAL\brasilbanco\delegar\_TRABAJO_AGY\20261201-191332_codigo\_pedido_segunda.md --leer C:\Users\lmigu\SynologyDrive\10.TRABAJO_LOCAL\brasilbanco\delegar\_TRABAJO_AGY\20261201-191332_codigo --timeout 600
+[segunda lectura] el trabajo lo hizo la cuenta A; leo con la B
+[!] la segunda lectura salio vacia (C:\Users\lmigu\SynologyDrive\10.TRABAJO_LOCAL\brasilbanco\delegar\_TRABAJO_AGY\20261201-192726_segunda); relanza o revisa a mano y anota --sin-segunda
